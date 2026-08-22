@@ -29,8 +29,11 @@ naca-cfd-solver/
 | g++ (MinGW-w64 UCRT64) | 16.2.0 | MSYS2, `C:\msys64\ucrt64\bin` |
 | CMake | 4.4.2 | `C:\Users\jadba\Tools\cmake\bin` |
 | Ninja | 1.13.2 | MSYS2 |
-| Eigen | 3.4.0 | MSYS2 `mingw-w64-ucrt-x86_64-eigen3` |
+| Eigen | 3.4.0 | header-only, `C:\Users\jadba\Tools\eigen3` |
 | Python | 3.14.6 | post-processing only |
+
+Note: MSYS2's `mingw-w64-ucrt-x86_64-eigen3` package now ships Eigen 5.x, so Eigen
+3.4.0 is installed separately from the upstream release tarball instead.
 
 ## Build
 
