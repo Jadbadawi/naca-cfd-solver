@@ -15,7 +15,8 @@ naca-cfd-solver/
 ├── CMakeLists.txt
 ├── include/      # public headers
 ├── src/          # solver sources
-│   └── main.cpp
+│   ├── main.cpp
+│   └── geometry.cpp
 ├── output/       # solver results (gitignored)
 ├── python/       # post-processing scripts
 ├── docs/         # notes and derivations
@@ -42,7 +43,21 @@ From PowerShell, in the project root:
 ```powershell
 cmake -S . -B build -G Ninja
 cmake --build build
+```
+
+This produces two executables in `build\`:
+
+| Target | Purpose |
+|---|---|
+| `naca_cfd_solver.exe` | the solver, a placeholder for now |
+| `naca_geometry.exe` | writes NACA 4-digit surface coordinates to `naca0012.csv` |
+
+`naca_geometry` writes its CSV to the current working directory, so run it from
+`output\` to keep results out of the source tree:
+
+```powershell
 .\build\naca_cfd_solver.exe
+cd output; ..\build\naca_geometry.exe; cd ..
 ```
 
 To start from a clean configure, delete `build` first:

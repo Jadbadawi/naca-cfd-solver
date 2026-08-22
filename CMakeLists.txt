@@ -27,8 +27,15 @@ find_package(Eigen3 3.4 CONFIG QUIET)
 
 add_executable(naca_cfd_solver src/main.cpp)
 
-target_include_directories(naca_cfd_solver
-    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+# Standalone tool: writes the NACA 4-digit surface coordinates to naca0012.csv.
+# It carries its own main(), so it is a separate executable rather than part of
+# the solver target.
+add_executable(naca_geometry src/geometry.cpp)
+
+foreach(_target naca_cfd_solver naca_geometry)
+    target_include_directories(${_target}
+        PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+endforeach()
 
 if(Eigen3_FOUND)
     target_link_libraries(naca_cfd_solver PRIVATE Eigen3::Eigen)
