@@ -1,10 +1,13 @@
 build/
+
+# Solver output. The runs write multi-megabyte field files; only the small
+# reference results under data/ are tracked.
 output/*
 !output/.gitkeep
+*.exe
 
 __pycache__/
 *.py[cod]
 .venv/
 
 .vscode/
-*.exe
